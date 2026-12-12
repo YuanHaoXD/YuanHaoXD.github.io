@@ -1,23 +1,11 @@
 ---
-/*
- * Music player — an ink-line record in the bottom-right corner.
- *
- * - Starts by itself when the intro ends. Browsers only allow sound after the
- *   visitor has interacted with the page, so if that first attempt is
- *   blocked it starts on the visitor's first click / key / tap anywhere.
- *   Pausing it turns this off for the rest of the visit (sessionStorage).
- *   The intro's "点击开启声音" button starts it immediately.
- * - One click = one action: play ⇄ pause, with a short volume fade each way.
- * - Mounted once in Header with `transition:persist`, so the record keeps
- *   spinning (and the song keeps going) across page swaps.
- * - Title and progress open beside the record on hover / focus (on touch,
- *   for a moment after each tap). Stays in one low row, under the side art.
- */
+/* Playback persists across Astro page swaps. Keep the track off the
+   initial network path until a browser gesture permits playback. */
 const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 ---
 
 <div class="mp" data-mp transition:persist="music-player">
-	<audio data-mp-audio preload="metadata" src={SRC}></audio>
+	<audio data-mp-audio preload="none" src={SRC}></audio>
 
 	<span class="mp__eq" aria-hidden="true"><i></i><i></i><i></i></span>
 
@@ -66,10 +54,8 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 
 <style is:global>
 	.mp {
-		position: fixed;
-		right: 1.25rem;
-		bottom: 1.25rem;
-		z-index: 9999;
+		position: relative;
+		z-index: 1;
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
@@ -85,13 +71,11 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 	.mp__disc {
 		display: grid;
 		place-items: center;
-		width: 3rem;
-		height: 3rem;
-		padding: 0;
-		border: 2px solid var(--line, #231f20);
+		width: 36px;
+		height: 36px;
+		padding: 2px;
+		background: transparent;
 		border-radius: 50%;
-		background: var(--card, #fbf7f0);
-		box-shadow: 3px 3px 0 var(--line, #231f20);
 		cursor: pointer;
 		transition:
 			transform 0.15s,
@@ -99,12 +83,12 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 	}
 
 	.mp__disc:hover {
-		transform: translate(-1px, -1px);
-		box-shadow: 4px 4px 0 var(--line, #231f20);
+		transform: translateY(-1px);
+		box-shadow: 0 5px 18px #17426930;
 	}
 
 	.mp__disc:active {
-		transform: translate(2px, 2px);
+		transform: translateY(1px);
 		box-shadow: 0 0 0 var(--line, #231f20);
 	}
 
@@ -168,12 +152,13 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 
 	.mp__eq i {
 		width: 3px;
-		height: 30%;
+		height: 100%;
 		border-radius: 1px;
 		background: var(--ink, #231f20);
 	}
 
 	.mp.is-playing .mp__eq i {
+		transform-origin: bottom;
 		animation: mp-eq 0.9s ease-in-out infinite alternate;
 	}
 
@@ -189,32 +174,35 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 
 	@keyframes mp-eq {
 		0% {
-			height: 25%;
+			transform: scaleY(.25);
 		}
 		100% {
-			height: 100%;
+			transform: scaleY(1);
 		}
 	}
 
-	/* ── the panel: title + progress, beside the record ── */
+	/* Track details open below the record. */
 	.mp__eq {
 		order: -1;
 	}
 
 	.mp__panel {
-		order: -2;
+		position: absolute;
+		top: calc(100% + 12px);
+		left: 50%;
+		margin-left: -5.25rem;
 		display: grid;
 		gap: 0.3rem;
 		width: 10.5rem;
 		padding: 0.55rem 0.75rem 0.5rem;
-		border: 2px solid var(--line, #231f20);
+		border: 1px solid var(--line);
 		border-radius: 0.9rem;
 		background: var(--card, #fbf7f0);
-		box-shadow: 3px 3px 0 var(--line, #231f20);
-		color: var(--on-card, #231f20);
+		box-shadow: var(--shadow);
+		color: var(--ink);
 		opacity: 0;
 		visibility: hidden;
-		transform: translateX(10px);
+		transform: translateY(-6px);
 		/* hidden = not hit-testable; closing waits a beat so the pointer can
 		   cross the gap from the record */
 		transition:
@@ -252,7 +240,7 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 	}
 
 	.mp__title {
-		font-family: 'Unbounded', 'Arial Black', sans-serif;
+		font-family: var(--pixel);
 		font-weight: 900;
 		font-size: 0.72rem;
 		letter-spacing: 0.04em;
@@ -298,18 +286,8 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 		opacity: 0.65;
 	}
 
-	@media (max-width: 640px) {
-		.mp {
-			right: 0.85rem;
-			bottom: 0.85rem;
-		}
-		.mp__disc {
-			width: 2.6rem;
-			height: 2.6rem;
-		}
-		.mp__panel {
-			width: 9.5rem;
-		}
+	@media (max-width: 900px) {
+		.mp__eq { display: none; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -450,8 +428,7 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 		});
 		toggle.addEventListener('click', () => (playing ? userPause() : userPlay()));
 
-		// ── auto-start: try when the intro ends; if the browser blocks sound
-		//    (no interaction yet), start on the first click / key / tap
+		// Keep first-interaction playback while respecting an explicit pause.
 		const GESTURES = ['pointerdown', 'keydown', 'touchend'] as const;
 		const onGesture = (e: Event) => {
 			disarm();
@@ -461,15 +438,7 @@ const SRC = `${import.meta.env.BASE_URL}audio/summer.mp3`;
 		};
 		const arm = () => GESTURES.forEach((t) => document.addEventListener(t, onGesture, { capture: true }));
 		const disarm = () => GESTURES.forEach((t) => document.removeEventListener(t, onGesture, { capture: true }));
-		const autoStart = () => {
-			if (playing || turnedOff()) return;
-			play(1600).then((ok) => {
-				if (!ok) arm();
-			});
-		};
-		const splashing = document.documentElement.classList.contains('is-splashing') && !w.__yhSplashRevealed;
-		if (splashing) window.addEventListener('yh:splash-reveal', autoStart, { once: true });
-		else autoStart();
+		if (!turnedOff()) arm();
 
 		// ── progress
 		const paint = () => {

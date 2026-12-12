@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import MeteorShower from '../../components/MeteorShower.astro';
 import MobileDrawer from '../../components/MobileDrawer.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import { SITE_TITLE } from '../../consts';
@@ -41,7 +40,7 @@ const scaleFor = (count: number) => {
 	const t = (count - minCount) / (maxCount - minCount);
 	return Number((0.86 + t * 0.62).toFixed(3));
 };
-const totalTagged = counts.reduce((sum, c) => sum + c, 0);
+const totalTagged = posts.filter(({ data }) => data.tags?.some(tag => normalizeTagLabel(tag))).length;
 ---
 
 <!doctype html>
@@ -50,30 +49,26 @@ const totalTagged = counts.reduce((sum, c) => sum + c, 0);
 		<BaseHead title={`Tags | ${SITE_TITLE}`} description="All topics on Yuanhao Wang's blog." />
 	</head>
 	<body>
-		<MeteorShower density={0.5} heightVh={42} />
 		<Header />
 		<MobileDrawer />
 		<main class="mx-auto max-w-3xl px-4 py-12">
 			<PageHeading
-				eyebrow="Explore"
-				title="Browse"
-				accent="Tags"
-				subtitle={`${sortedTags.length} topics across ${totalTagged} tagged entries — sized by how often each appears.`}
+				title="Tags"
+				subtitle={`${sortedTags.length} topics across ${totalTagged} tagged ${totalTagged === 1 ? 'post' : 'posts'}.`}
 			/>
 			<div class="mt-9 flex flex-wrap items-center gap-2.5 text-[15px]">
 				{
-					sortedTags.map(([slug, meta], idx) => {
+					sortedTags.map(([slug, meta]) => {
 						const scale = scaleFor(meta.count);
 						const hot = meta.count >= maxCount * 0.7;
 						return (
 							<a
 								href={`${BASE}tags/${encodeURIComponent(slug)}/`}
-								data-reveal
-								style={`--reveal-delay: ${Math.min(idx * 22, 380)}ms; font-size: ${scale}rem`}
+								style={`font-size: ${scale}rem`}
 								class:list={[
 									'apple-float-chip inline-flex items-center rounded-2xl border px-[0.9em] py-[0.45em] font-medium no-underline',
 									hot
-										? 'border-[rgba(180,126,36,0.42)] bg-[rgba(180,126,36,0.09)] text-zinc-800 dark:border-[rgba(226,190,110,0.4)] dark:bg-[rgba(226,190,110,0.11)] dark:text-zinc-50'
+										? 'border-[var(--line)] bg-[var(--wash)] text-[var(--accent)]'
 										: 'border-zinc-300/80 bg-zinc-50/96 text-zinc-700 dark:border-zinc-700/80 dark:bg-zinc-900/96 dark:text-zinc-200',
 								]}
 							>

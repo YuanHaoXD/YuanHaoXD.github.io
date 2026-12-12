@@ -41,7 +41,7 @@ draft: false    # true 时不会发布
 
 ## 技术
 
-Astro 5 · Tailwind CSS 4 · GSAP。改动记录见 [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)。
+Astro 5 · Tailwind CSS 4 · CSS 动画 · Pixelify Sans。改动记录见 [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)。
 
 ## License
 

@@ -4,11 +4,10 @@ import BaseHead from '../components/BaseHead.astro';
 import Hero from '../components/Hero.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import MeteorShower from '../components/MeteorShower.astro';
 import MobileDrawer from '../components/MobileDrawer.astro';
 import PostCard from '../components/PostCard.astro';
 import TerminalQuote from '../components/TerminalQuote.astro';
-import { BILIBILI_URL, CREATINF_URL, GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { BILIBILI_URL, CREATINF_URL, GITHUB_URL, SITE_TITLE } from '../consts';
 
 const BASE = import.meta.env.BASE_URL;
 // Keep home preview aligned with list pagination size for consistent editorial cadence.
@@ -24,37 +23,15 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 		<BaseHead title={`Home | ${SITE_TITLE}`} description="YuanHao's Space — Yuanhao Wang's personal site: thinking, building and recording. 思考 · 工程 · 记录。" />
 	</head>
 	<body>
-		<MeteorShower density={0.45} heightVh={46} />
 		<Header />
 		<MobileDrawer />
-		<main class="page-shell page-fade-in py-10 md:py-14">
-			<div class="space-y-6">
-				<Hero />
-
-				<section id="home-intro" class="section-enter section-enter-delay-1 scroll-mt-24 grid grid-cols-1 gap-6 items-start md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-					<div class="hero-enter hero-enter-delay-2 max-w-[40rem]">
-						<p class="max-w-xl font-serif text-[17px] leading-8 text-zinc-600 dark:text-zinc-300">
-							你好，我是 YuanHao。这里记录我的技术笔记、项目经验和想法。
-						</p>
-						<div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500">
-							<span class="apple-meta-pill">
-								<span class="apple-meta-pill-label">Research</span>
-							</span>
-							<span class="apple-meta-pill">
-								<span class="apple-meta-pill-label">Engineering</span>
-							</span>
-							<span class="apple-meta-pill">
-								<span class="apple-meta-pill-label">Notes</span>
-							</span>
-						</div>
-						<div class="mt-3.5 flex flex-wrap gap-2.5">
-							<span class="inline-flex items-center rounded-full border border-zinc-200/85 bg-white/78 px-3 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_8px_20px_rgba(15,23,42,0.04)] backdrop-blur-sm dark:border-zinc-700/80 dark:bg-zinc-900/72 dark:text-zinc-300">
-								UI: English
-							</span>
-							<span class="inline-flex items-center rounded-full border border-zinc-200/85 bg-white/78 px-3 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_8px_20px_rgba(15,23,42,0.04)] backdrop-blur-sm dark:border-zinc-700/80 dark:bg-zinc-900/72 dark:text-zinc-300">
-								Content: Chinese (long-form)
-							</span>
-						</div>
+		<main>
+			<Hero title="YuanHao’s Space" subtitle="Research, code and life" />
+			<div class="lake-wrap home-body">
+				<section id="home-intro">
+					<div>
+						<h2 class="pixel-title">Hello, world!</h2>
+						<p class="mt-3 leading-8" lang="zh">你好，我是 YuanHao。<br />这里记录技术笔记、项目经验和想法。</p>
 						<div class="mt-3.5 flex items-center gap-2">
 							<a
 								href={GITHUB_URL}
@@ -93,52 +70,44 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 						</div>
 					</div>
 
-					<div class="hero-enter hero-enter-delay-2 w-full max-w-sm justify-self-end md:self-start">
-						<TerminalQuote />
-					</div>
+					<TerminalQuote once />
 				</section>
-
-				<!-- Inked ribbon: pink band with hatching that slowly scrolls (CSS only). -->
-				<section class="hero-enter hero-enter-delay-2 -mt-1" aria-hidden="true">
-					<div class="ink-ribbon"></div>
+				<section class="mt-10">
+					<div class="mb-4 flex items-center justify-between">
+						<h2 class="pixel-title">Latest Posts</h2>
+						<a
+							href={`${BASE}blog/`}
+							class="apple-float-chip inline-flex items-center gap-1.5 rounded-xl border border-zinc-300/90 bg-zinc-50/96 px-3 py-1.5 text-sm font-medium text-zinc-700 no-underline dark:border-zinc-700/90 dark:bg-zinc-900/96 dark:text-zinc-300"
+						>
+							<span class="apple-float-label">
+								<span>View all</span>
+								<svg viewBox="0 0 20 20" class="h-4 w-4 opacity-75" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+									<path d="M4.75 10h10.5" stroke-linecap="round" />
+									<path d="M10.75 5.5 15.25 10l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+							</span>
+						</a>
+					</div>
+					<ul class:list={["grid gap-4",posts.length > 1 && "md:grid-cols-2"]}>
+						{
+							posts.map((post) => (
+								<li class="relative">
+									<PostCard
+										post={post}
+										base={BASE}
+										titleTag="h3"
+										titleClass="mt-2 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+										descriptionClass="mt-2 text-sm leading-7 text-zinc-600 dark:text-zinc-300"
+										maxMobile={3}
+										maxDesktop={3}
+										reloadOnNavigate={false}
+									/>
+								</li>
+							))
+						}
+					</ul>
 				</section>
 			</div>
-
-			<section class="mt-10">
-				<div class="mb-4 flex items-center justify-between" data-reveal>
-					<h2 class="text-xl font-semibold tracking-tight">Latest Posts</h2>
-					<a
-						href={`${BASE}blog/`}
-						class="apple-float-chip inline-flex items-center gap-1.5 rounded-xl border border-zinc-300/90 bg-zinc-50/96 px-3 py-1.5 text-sm font-medium text-zinc-700 no-underline dark:border-zinc-700/90 dark:bg-zinc-900/96 dark:text-zinc-300"
-					>
-						<span class="apple-float-label">
-							<span>View all</span>
-							<svg viewBox="0 0 20 20" class="h-4 w-4 opacity-75" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-								<path d="M4.75 10h10.5" stroke-linecap="round" />
-								<path d="M10.75 5.5 15.25 10l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
-							</svg>
-						</span>
-					</a>
-				</div>
-				<ul class="grid gap-4 md:grid-cols-2">
-					{
-						posts.map((post, idx) => (
-							<li class="relative" data-reveal style={`--reveal-delay: ${(idx % 2) * 80}ms`}>
-								<PostCard
-									post={post}
-									base={BASE}
-									titleTag="h3"
-									titleClass="mt-2 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
-									descriptionClass="mt-2 font-serif text-sm leading-7 text-zinc-600 dark:text-zinc-300"
-									maxMobile={3}
-									maxDesktop={3}
-									reloadOnNavigate={false}
-								/>
-							</li>
-						))
-					}
-				</ul>
-			</section>
 		</main>
 		<Footer />
 

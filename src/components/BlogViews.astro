@@ -1,0 +1,19 @@
+---
+const { active } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const views = [
+	{ id: 'important', label: 'Important', path: 'important/', icon: 'M12 3l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 10l6-1z' },
+	{ id: 'latest', label: 'Latest', path: '', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 4v5l3 2' },
+	{ id: 'archive', label: 'Archive', path: 'archive/', icon: 'M3 4h18v5H3zM5 9v11h14V9m-9 4h4' },
+];
+---
+<nav class="view-toggle inline-flex" aria-label="Blog views">
+	{views.map(view => (
+		<a href={`${base}blog/${view.path}`} class="apple-float-chip px-2 py-2 text-sm font-medium md:px-3" aria-current={active === view.id ? 'page' : undefined}>
+			<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+				<path d={view.icon}/>
+			</svg>
+			{view.label}
+		</a>
+	))}
+</nav>

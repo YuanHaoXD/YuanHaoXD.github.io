@@ -1,29 +1,22 @@
 /*
  * One-shot brand asset generator.
- * Builds the full favicon set (circle-cropped from the original avatar) and a
- * PNG-embedded multi-size favicon.ico, replacing the Astro template defaults.
+ * Rasterize the shared Shiba mark for browser tabs and touch icons.
+ * The personal portrait belongs only on the profile.
  *
  *   node scripts/generate-brand-assets.mjs
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
-const SOURCE = path.join(publicDir, 'img', 'avatar.jpg');
-
-const circlePng = async (size) => {
-	const mask = Buffer.from(
-		`<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="#fff"/></svg>`
-	);
-	return sharp(SOURCE)
-		.resize(size, size, { fit: 'cover' })
-		.composite([{ input: mask, blend: 'dest-in' }])
-		.png()
-		.toBuffer();
-};
+const SOURCE = path.join(publicDir, 'favicon.svg');
+const iconPng = (size) => sharp(SOURCE, { density: 1152 })
+	.resize(size, size)
+	.png({ palette: true })
+	.toBuffer();
 
 // ICO container with PNG-compressed entries (supported since Windows Vista / all browsers).
 const buildIco = (entries) => {
@@ -53,8 +46,8 @@ const buildIco = (entries) => {
 };
 
 const main = async () => {
-	const [png16, png32, png48, png64, png180, png192, png512] = await Promise.all(
-		[16, 32, 48, 64, 180, 192, 512].map(circlePng)
+	const [png16, png32, png48, png180, png192, png512] = await Promise.all(
+		[16, 32, 48, 180, 192, 512].map(iconPng)
 	);
 
 	const ico = buildIco([
@@ -63,13 +56,9 @@ const main = async () => {
 		{ size: 48, buf: png48 },
 	]);
 
-	// SVG favicon wraps the 64px raster so the root svg route also shows the avatar.
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><image href="data:image/png;base64,${png64.toString('base64')}" width="64" height="64"/></svg>`;
-
 	await Promise.all([
 		writeFile(path.join(publicDir, 'favicon.ico'), ico),
 		writeFile(path.join(publicDir, 'image', 'favicon.ico'), ico),
-		writeFile(path.join(publicDir, 'favicon.svg'), svg),
 		writeFile(path.join(publicDir, 'image', 'favicon-32.png'), png32),
 		writeFile(path.join(publicDir, 'image', 'favicon-192.png'), png192),
 		writeFile(path.join(publicDir, 'image', 'favicon-512.png'), png512),

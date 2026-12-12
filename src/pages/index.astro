@@ -1,17 +1,7 @@
 ---
-/*
- * About — an academic homepage (after llijiang.github.io: profile, biography,
- * publications, experience, honors) dressed in the site's ink style.
- * It is the site root: visitors land here. The illustrated home lives at
- * /home/, and /about/ redirects here.
- *
- * Everything here comes from the CV. Deliberately left out of this public
- * page: phone number, certificate numbers. The email is written out
- * "[at] / [dot]" style so scrapers don't pick it up.
- *
- * Layout is plain flow / grid only (no absolute positioning), so nothing can
- * sit on top of anything else at any width.
- */
+import Hero from '../components/Hero.astro';
+import PixelIcon from '../components/PixelIcon.astro';
+import '../styles/profile.css';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -149,8 +139,6 @@ const personLd = {
 	sameAs: ['https://github.com/YuanHaoXD'],
 };
 
-const sections = ['Biography', 'Publications', 'Experience', 'Projects', 'Honors & Awards', 'Skills'];
-const no = (name: string) => String(sections.indexOf(name) + 1).padStart(2, '0');
 ---
 
 <!doctype html>
@@ -167,28 +155,20 @@ const no = (name: string) => String(sections.indexOf(name) + 1).padStart(2, '0')
 	<body>
 		<Header />
 		<MobileDrawer />
-		<main class="page-shell page-fade-in py-10 md:py-14">
-			<div class="ab mx-auto max-w-4xl">
-				<!-- ── profile ─────────────────────────────── -->
-				<header class="ab-profile section-enter">
-					<div class="ab-profile__photo">
-						<img src={`${BASE}img/avatar.jpg`} alt="Yuanhao Wang" width="460" height="460" loading="eager" decoding="async" />
-					</div>
+		<main>
+			<Hero title={ME} subtitle="AI undergraduate at HUST" />
+			<div class="ab lake-wrap">
+				<aside class="ab-profile">
+					<img class="ab-photo" src={`${BASE}img/avatar.jpg`} alt="" width="144" height="144" />
 					<div class="ab-profile__text">
-						<p class="ab-eyebrow">About · 关于</p>
-						<h1 class="ab-name">
-							<span class="font-sans">{ME}</span>
-						</h1>
-						<p class="ab-role">Undergraduate · B.Eng. in Artificial Intelligence</p>
-						<p class="ab-aff">
-							School of AI and Automation<br />
-							Huazhong University of Science and Technology (HUST)<br />
+						<h2>{ME}</h2>
+						<p class="ab-role">B.Eng. in Artificial Intelligence</p>
+						<p class="ab-aff">School of AI and Automation<br />Huazhong University of Science and Technology</p>
+						<p class="ab-location">
+							<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 1h6v1h2v2h1v5h-2v2h-2v2H9v2H7v-2H6v-2H4V9H2V4h1V2h2zm1 4v4h4V5z"/></svg>
 							Wuhan, China
 						</p>
-						<p class="ab-contact">
-							<span class="ab-contact__k">Email</span>
-							<span>yhwang7 [at] hust [dot] edu [dot] cn</span>
-						</p>
+						<p class="ab-contact">yhwang7 [at] hust [dot] edu [dot] cn</p>
 						<div class="ab-links">
 							<a class="ab-chip" href="https://github.com/YuanHaoXD" target="_blank" rel="noreferrer">
 								<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path></svg>
@@ -200,690 +180,186 @@ const no = (name: string) => String(sections.indexOf(name) + 1).padStart(2, '0')
 							</a>
 						</div>
 					</div>
-				</header>
+				</aside>
+				<div class="ab-content">
 
-				<!-- ── 01 biography ───────────────────────── -->
-				<section class="ab-sec" data-reveal>
-					<h2 class="ab-h"><span class="ab-h__no">{no('Biography')}</span>Biography</h2>
-					<div class="ab-bio">
-						<p>
-							I am an undergraduate student in <strong>Artificial Intelligence</strong> at the School of AI and Automation,
-							<strong>Huazhong University of Science and Technology (HUST)</strong>, Class of 2027, currently preparing for
-							graduate study.
-						</p>
-						<p>
-							I have worked on diffusion-based image composition (<em>UNICOM</em>, Neurocomputing, co-first author) and on
-							evaluating visual tokenizers (<em>TokBench</em>, ACM MM 2026 Oral). From June to September 2026 I interned at
-							Huawei's Lianqiuhu R&amp;D Center as an AI large-model intern, working on omni-modal full-duplex models and
-							Vision-Language-Action models.
-						</p>
-						<p>
-							My latest interest is <strong>world action models</strong> and the broader exploration of
-							<strong>embodied AI</strong> — models that understand the world well enough to act in it.
-						</p>
-					</div>
-					<p class="ab-sub">Research interests</p>
-					<ul class="ab-interests">
-						{interests.map((it) => <li class={`ab-tag ab-tag--${it.tone}`}>{it.label}</li>)}
-					</ul>
-				</section>
+					<!-- ── 01 biography ───────────────────────── -->
+					<section class="ab-sec">
+						<h2 class="ab-h"><PixelIcon name="sprout" />Biography</h2>
+						<div class="ab-bio">
+							<p>
+								I am an undergraduate student in <strong>Artificial Intelligence</strong> at the School of AI and Automation,
+								<strong>Huazhong University of Science and Technology (HUST)</strong>, Class of 2027, currently preparing for
+								graduate study.
+							</p>
+							<p>
+								I have worked on diffusion-based image composition (<em>UNICOM</em>, Neurocomputing, co-first author) and on
+								evaluating visual tokenizers (<em>TokBench</em>, ACM MM 2026 Oral). From June to September 2026 I interned at
+								Huawei's Lianqiuhu R&amp;D Center as an AI large-model intern, working on omni-modal full-duplex models and
+								Vision-Language-Action models.
+							</p>
+							<p>
+								My latest interest is <strong>world action models</strong> and the broader exploration of
+								<strong>embodied AI</strong> — models that understand the world well enough to act in it.
+							</p>
+						</div>
+						<p class="ab-sub">Research interests</p>
+						<ul class="ab-interests">
+							{interests.map((it) => <li class={`ab-tag ab-tag--${it.tone}`}>{it.label}</li>)}
+						</ul>
+					</section>
 
-				<!-- ── 02 publications ────────────────────── -->
-				<section class="ab-sec" data-reveal>
-					<h2 class="ab-h"><span class="ab-h__no">{no('Publications')}</span>Publications</h2>
-					<p class="ab-note">* indicates equal contribution.</p>
-					<ol class="ab-pubs">
-						{
-							publications.map((p) => (
-								<li class="ab-pub">
-									<figure class="ab-pub__page">
-										<img
-											src={`${BASE}${p.image}`}
-											alt={`First page of ${p.title.split(':')[0]}`}
-											width="480"
-											height="630"
-											loading="lazy"
-											decoding="async"
-										/>
-									</figure>
-									<div class="ab-pub__body">
-										<p class="ab-pub__venue">
-											<i class={`ab-pub__dot ab-tone--${p.tone}`} aria-hidden="true" />
-											<span>{p.venue}</span>
-											<span class="ab-pub__sep">·</span>
-											<span>{p.year}</span>
-											<span class="ab-pub__sep">·</span>
-											<span>{p.note}</span>
-										</p>
-										<h3 class="ab-pub__title">{p.title}</h3>
-										<p class="ab-pub__authors">
-											{p.authors.map((a, i) => {
-												const isMe = a.replace('*', '') === ME;
-												return (
-													<>
-														{isMe ? <strong class="ab-me">{a}</strong> : <span>{a}</span>}
-														{i < p.authors.length - 1 ? ', ' : '.'}
-													</>
-												);
-											})}
-										</p>
-										<p class="ab-pub__where">{p.where}</p>
-										<p class="ab-pub__summary">{p.summary}</p>
-										<p class="ab-pub__tags">
-											{p.tags.map((t) => (
-												<span class="ab-badge">{t}</span>
-											))}
-										</p>
-										{p.links.length > 0 && (
-											<p class="ab-pub__links">
-												{p.links.map((l) => (
-													<a href={l.href} target="_blank" rel="noreferrer">
-														[{l.label}]
-													</a>
+					<!-- ── 02 publications ────────────────────── -->
+					<section class="ab-sec">
+						<h2 class="ab-h"><PixelIcon name="book" />Publications</h2>
+						<p class="ab-note">* indicates equal contribution.</p>
+						<ol class="ab-pubs">
+							{
+								publications.map((p) => (
+									<li class="ab-pub">
+										<figure class="ab-pub__page">
+											<img
+												src={`${BASE}${p.image}`}
+												alt={`First page of ${p.title.split(':')[0]}`}
+												width="480"
+												height="630"
+												loading="lazy"
+												decoding="async"
+											/>
+										</figure>
+										<div class="ab-pub__body">
+											<p class="ab-pub__venue">
+												<i class={`ab-pub__dot ab-tone--${p.tone}`} aria-hidden="true" />
+												<span>{p.venue}</span>
+												<span class="ab-pub__sep">·</span>
+												<span>{p.year}</span>
+												<span class="ab-pub__sep">·</span>
+												<span>{p.note}</span>
+											</p>
+											<h3 class="ab-pub__title">{p.title}</h3>
+											<p class="ab-pub__authors">
+												{p.authors.map((a, i) => {
+													const isMe = a.replace('*', '') === ME;
+													return (
+														<>
+															{isMe ? <strong class="ab-me">{a}</strong> : <span>{a}</span>}
+															{i < p.authors.length - 1 ? ', ' : '.'}
+														</>
+													);
+												})}
+											</p>
+											<p class="ab-pub__where">{p.where}</p>
+											<p class="ab-pub__summary">{p.summary}</p>
+											<p class="ab-pub__tags">
+												{p.tags.map((t) => (
+													<span class="ab-badge">{t}</span>
 												))}
 											</p>
-										)}
-									</div>
-								</li>
-							))
-						}
-					</ol>
-				</section>
+											{p.links.length > 0 && (
+												<p class="ab-pub__links">
+													{p.links.map((l) => (
+														<a href={l.href} target="_blank" rel="noreferrer">
+															[{l.label}]
+														</a>
+													))}
+												</p>
+											)}
+										</div>
+									</li>
+								))
+							}
+						</ol>
+					</section>
 
-				<!-- ── 03 experience ──────────────────────── -->
-				<section class="ab-sec" data-reveal>
-					<h2 class="ab-h"><span class="ab-h__no">{no('Experience')}</span>Experience</h2>
-					<ul class="ab-list">
-						{
-							experience.map((e) => (
-								<li class="ab-item">
-									<div class="ab-item__head">
-										<h3 class="ab-item__org">
-											{e.org}
-											<span class="ab-item__place">{e.place}</span>
-										</h3>
-										<span class="ab-date">{e.date}</span>
-									</div>
-									<p class="ab-item__role">{e.role}</p>
-									<p class="ab-item__topic">
-										<span class="ab-item__k">Topic</span>
-										{e.topic}
-									</p>
-									<ul class="ab-points">
-										{e.points.map((pt) => (
-											<li>{pt}</li>
-										))}
-									</ul>
-								</li>
-							))
-						}
-					</ul>
-				</section>
-
-				<!-- ── 04 projects ────────────────────────── -->
-				<section class="ab-sec" data-reveal>
-					<h2 class="ab-h"><span class="ab-h__no">{no('Projects')}</span>Projects</h2>
-					<ul class="ab-list">
-						{
-							projects.map((p) => (
-								<li class="ab-item">
-									<div class="ab-item__head">
-										<h3 class="ab-item__org">{p.name}</h3>
-										<span class="ab-date">{p.date}</span>
-									</div>
-									<p class="ab-item__role">{p.role}</p>
-									<p class="ab-item__text">{p.text}</p>
-									{p.link && (
-										<p class="ab-item__links">
-											<a href={p.link.href} target="_blank" rel="noreferrer">
-												[{p.link.label}]
-											</a>
+					<!-- ── 03 experience ──────────────────────── -->
+					<section class="ab-sec">
+						<h2 class="ab-h"><PixelIcon name="case" />Experience</h2>
+						<ul class="ab-list">
+							{
+								experience.map((e) => (
+									<li class="ab-item">
+										<div class="ab-item__head">
+											<h3 class="ab-item__org">
+												{e.org}
+												<span class="ab-item__place">{e.place}</span>
+											</h3>
+											<span class="ab-date">{e.date}</span>
+										</div>
+										<p class="ab-item__role">{e.role}</p>
+										<p class="ab-item__topic">
+											<span class="ab-item__k">Topic</span>
+											{e.topic}
 										</p>
-									)}
-								</li>
-							))
-						}
-					</ul>
-				</section>
+										<ul class="ab-points">
+											{e.points.map((pt) => (
+												<li>{pt}</li>
+											))}
+										</ul>
+									</li>
+								))
+							}
+						</ul>
+					</section>
 
-				<!-- ── 05 honors ──────────────────────────── -->
-				<section class="ab-sec" data-reveal>
-					<h2 class="ab-h"><span class="ab-h__no">{no('Honors & Awards')}</span>Honors &amp; Awards</h2>
-					<ul class="ab-honors">
-						{
-							honors.map((h) => (
-								<li>
-									<span class="ab-honors__name">{h.name}</span>
-									<span class="ab-honors__dots" aria-hidden="true" />
-									<span class="ab-honors__year">{h.year || '—'}</span>
-								</li>
-							))
-						}
-					</ul>
-				</section>
+					<!-- ── 04 projects ────────────────────────── -->
+					<section class="ab-sec">
+						<h2 class="ab-h"><PixelIcon name="folder" />Projects</h2>
+						<ul class="ab-list">
+							{
+								projects.map((p) => (
+									<li class="ab-item">
+										<div class="ab-item__head">
+											<h3 class="ab-item__org">{p.name}</h3>
+											<span class="ab-date">{p.date}</span>
+										</div>
+										<p class="ab-item__role">{p.role}</p>
+										<p class="ab-item__text">{p.text}</p>
+										{p.link && (
+											<p class="ab-item__links">
+												<a href={p.link.href} target="_blank" rel="noreferrer">
+													[{p.link.label}]
+												</a>
+											</p>
+										)}
+									</li>
+								))
+							}
+						</ul>
+					</section>
 
-				<!-- ── 06 skills ──────────────────────────── -->
-				<section class="ab-sec" data-reveal>
-					<h2 class="ab-h"><span class="ab-h__no">{no('Skills')}</span>Skills</h2>
-					<dl class="ab-skills">
-						{
-							skills.map(([k, v]) => (
-								<div>
-									<dt>{k}</dt>
-									<dd>{v}</dd>
-								</div>
-							))
-						}
-					</dl>
-				</section>
+					<!-- ── 05 honors ──────────────────────────── -->
+					<section class="ab-sec">
+						<h2 class="ab-h"><PixelIcon name="star" />Honors &amp; Awards</h2>
+						<ul class="ab-honors">
+							{
+								honors.map((h) => (
+									<li>
+										<span class="ab-honors__name">{h.name}</span>
+										<span class="ab-honors__dots" aria-hidden="true" />
+										<span class="ab-honors__year">{h.year || '—'}</span>
+									</li>
+								))
+							}
+						</ul>
+					</section>
+
+					<!-- ── 06 skills ──────────────────────────── -->
+					<section class="ab-sec">
+						<h2 class="ab-h"><PixelIcon name="heart" />Skills</h2>
+						<dl class="ab-skills">
+							{
+								skills.map(([k, v]) => (
+									<div>
+										<dt>{k}</dt>
+										<dd>{v}</dd>
+									</div>
+								))
+							}
+						</dl>
+					</section>
+				</div>
 			</div>
 		</main>
 		<Footer />
-
-		<style>
-			.ab {
-				--ab-text: var(--ink);
-				--ab-mute: color-mix(in srgb, var(--ink) 62%, transparent);
-				color: var(--ab-text);
-			}
-
-			/* ── profile ─────────────────────────────── */
-			.ab-profile {
-				display: grid;
-				grid-template-columns: auto minmax(0, 1fr);
-				gap: 2rem;
-				align-items: center;
-				padding: 1.6rem;
-				border: 2px solid var(--line);
-				border-radius: 1.4rem;
-				background: var(--card);
-				box-shadow: var(--ink-shadow-lg);
-				color: var(--on-card);
-			}
-
-			.ab-profile__photo {
-				width: 10.5rem;
-				aspect-ratio: 1;
-				overflow: hidden;
-				border: 2px solid var(--line);
-				border-radius: 1rem;
-				box-shadow: 4px 4px 0 var(--line);
-				background: var(--sun);
-			}
-
-			.ab-profile__photo img {
-				display: block;
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-			}
-
-			.ab-eyebrow {
-				margin: 0 0 0.5rem;
-				font-family: 'JetBrains Mono', ui-monospace, monospace;
-				font-size: 11px;
-				letter-spacing: 0.22em;
-				text-transform: uppercase;
-				opacity: 0.6;
-			}
-
-			.ab-name {
-				margin: 0;
-				font-size: clamp(1.9rem, 5vw, 2.9rem);
-				line-height: 1.05;
-			}
-
-			.ab-name .font-sans {
-				font-family: 'Unbounded', 'Arial Black', sans-serif;
-				font-weight: 900;
-				text-transform: uppercase;
-				color: var(--slate);
-				-webkit-text-stroke: 0.045em var(--line);
-				paint-order: stroke fill;
-			}
-
-			.ab-role {
-				margin: 0.7rem 0 0.4rem;
-				font-weight: 600;
-			}
-
-			.ab-aff {
-				margin: 0;
-				font-size: 0.92rem;
-				line-height: 1.6;
-				opacity: 0.78;
-			}
-
-			.ab-contact {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.25rem 0.6rem;
-				margin: 0.8rem 0 0;
-				font-family: 'JetBrains Mono', ui-monospace, monospace;
-				font-size: 0.82rem;
-			}
-
-			.ab-contact__k {
-				font-weight: 700;
-			}
-
-			.ab-links {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.6rem;
-				margin-top: 1rem;
-			}
-
-			.ab-chip {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.45rem;
-				padding: 0.4rem 0.85rem;
-				border: 2px solid var(--line);
-				border-radius: 999px;
-				background: var(--paper);
-				box-shadow: 2px 2px 0 var(--line);
-				color: var(--on-card);
-				font-size: 0.85rem;
-				font-weight: 600;
-				text-decoration: none;
-				transition:
-					transform 0.15s,
-					box-shadow 0.15s;
-			}
-
-			.ab-chip:hover {
-				transform: translate(-1px, -1px);
-				box-shadow: 3px 3px 0 var(--line);
-			}
-
-			.ab-chip svg {
-				width: 1rem;
-				height: 1rem;
-			}
-
-			/* ── sections ────────────────────────────── */
-			.ab-sec {
-				margin-top: 3.2rem;
-			}
-
-			.ab-h {
-				display: flex;
-				align-items: baseline;
-				gap: 0.8rem;
-				margin: 0 0 1.2rem;
-				padding-bottom: 0.6rem;
-				border-bottom: 2px solid var(--line);
-				font-family: 'Unbounded', 'Arial Black', sans-serif;
-				font-weight: 900;
-				font-size: clamp(1.15rem, 2.6vw, 1.5rem);
-				text-transform: uppercase;
-				letter-spacing: 0.02em;
-				color: var(--ab-text);
-			}
-
-			.ab-h__no {
-				font-family: 'JetBrains Mono', ui-monospace, monospace;
-				font-weight: 500;
-				font-size: 0.7em;
-				color: var(--slate);
-			}
-
-			:global(html.dark) .ab-h__no {
-				color: #b8bdd3;
-			}
-
-			.ab-bio p {
-				margin: 0 0 0.9rem;
-				line-height: 1.8;
-			}
-
-			.ab-sub {
-				margin: 1.2rem 0 0.6rem;
-				font-family: 'JetBrains Mono', ui-monospace, monospace;
-				font-size: 11px;
-				letter-spacing: 0.18em;
-				text-transform: uppercase;
-				color: var(--ab-mute);
-			}
-
-			.ab-note {
-				margin: -0.4rem 0 1rem;
-				font-size: 0.85rem;
-				color: var(--ab-mute);
-			}
-
-			/* tags & tones (fills stay light in both modes, so text stays ink) */
-			.ab-interests {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.6rem;
-				margin: 0;
-				padding: 0;
-				list-style: none;
-			}
-
-			.ab-tag {
-				padding: 0.35rem 0.8rem;
-				border: 2px solid var(--line);
-				border-radius: 999px;
-				box-shadow: 2px 2px 0 var(--line);
-				color: #231f20;
-				font-size: 0.85rem;
-				font-weight: 600;
-			}
-
-			.ab-tag--pink,
-			.ab-tone--pink {
-				background: #e9a99a;
-			}
-			.ab-tag--teal,
-			.ab-tone--teal {
-				background: #8fb5b0;
-			}
-			.ab-tag--sun,
-			.ab-tone--sun {
-				background: #f4c64e;
-			}
-			.ab-tag--slate,
-			.ab-tone--slate {
-				background: #b8bdd3;
-			}
-
-			/* ── publications ────────────────────────── */
-			.ab-pubs {
-				display: grid;
-				gap: 1.2rem;
-				margin: 0;
-				padding: 0;
-				list-style: none;
-			}
-
-			.ab-pub {
-				display: grid;
-				grid-template-columns: 7.5rem minmax(0, 1fr);
-				gap: 1.4rem;
-				padding: 1.2rem;
-				border: 2px solid var(--line);
-				border-radius: 1.1rem;
-				background: var(--card);
-				box-shadow: var(--ink-shadow);
-				color: var(--on-card);
-			}
-
-			/* left: the paper's first page, like a small printed sheet */
-			.ab-pub__page {
-				align-self: start;
-				margin: 0;
-				overflow: hidden;
-				border: 1.5px solid var(--line);
-				border-radius: 0.35rem;
-				background: #fff;
-				box-shadow: 3px 3px 0 var(--line);
-				aspect-ratio: 3 / 4;
-			}
-
-			.ab-pub__page img {
-				display: block;
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				object-position: top;
-			}
-
-			/* venue: one quiet mono line above the title */
-			.ab-pub__venue {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: center;
-				gap: 0.15rem 0.45rem;
-				margin: 0 0 0.45rem;
-				font-family: 'JetBrains Mono', ui-monospace, monospace;
-				font-size: 0.72rem;
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
-				color: var(--ab-mute);
-			}
-
-			.ab-pub__dot {
-				width: 0.62rem;
-				height: 0.62rem;
-				border: 1.5px solid var(--line);
-				border-radius: 50%;
-			}
-
-			.ab-pub__sep {
-				opacity: 0.5;
-			}
-
-			.ab-pub__title {
-				margin: 0 0 0.45rem;
-				font-size: 1.02rem;
-				font-weight: 700;
-				line-height: 1.45;
-			}
-
-			.ab-pub__authors,
-			.ab-pub__where,
-			.ab-pub__summary {
-				margin: 0 0 0.35rem;
-				font-size: 0.9rem;
-				line-height: 1.6;
-			}
-
-			.ab-pub__where {
-				font-style: italic;
-			}
-
-			.ab-pub__summary {
-				opacity: 0.75;
-			}
-
-			.ab-me {
-				font-weight: 800;
-				background: linear-gradient(transparent 58%, rgba(244, 198, 78, 0.75) 58%);
-			}
-
-			:global(html.dark) .ab-me {
-				padding: 0 0.2em;
-				border-radius: 0.2em;
-				background: #f4c64e;
-				color: #231f20;
-			}
-
-			.ab-pub__tags {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.4rem;
-				margin: 0.5rem 0 0;
-			}
-
-			.ab-pub__links {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.2rem 0.7rem;
-				margin: 0.55rem 0 0;
-				font-size: 0.88rem;
-				font-weight: 600;
-			}
-
-			.ab-badge {
-				padding: 0.1rem 0.6rem;
-				border: 1.5px solid var(--line);
-				border-radius: 999px;
-				font-size: 0.74rem;
-				font-weight: 700;
-			}
-
-			/* ── experience / projects ─────────────── */
-			.ab-list {
-				display: grid;
-				gap: 1.6rem;
-				margin: 0;
-				padding: 0;
-				list-style: none;
-			}
-
-			.ab-item {
-				padding-left: 1.1rem;
-				border-left: 3px solid var(--line);
-			}
-
-			.ab-item__head {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: baseline;
-				justify-content: space-between;
-				gap: 0.2rem 1rem;
-			}
-
-			.ab-item__org {
-				margin: 0;
-				font-size: 1.02rem;
-				font-weight: 700;
-				line-height: 1.4;
-			}
-
-			.ab-item__place {
-				margin-left: 0.4rem;
-				font-weight: 400;
-				font-size: 0.88rem;
-				color: var(--ab-mute);
-			}
-
-			.ab-date {
-				flex-shrink: 0;
-				font-family: 'JetBrains Mono', ui-monospace, monospace;
-				font-size: 0.78rem;
-				color: var(--ab-mute);
-				white-space: nowrap;
-			}
-
-			.ab-item__role {
-				margin: 0.25rem 0 0;
-				font-style: italic;
-				font-size: 0.92rem;
-			}
-
-			.ab-item__topic {
-				margin: 0.35rem 0 0;
-				font-size: 0.9rem;
-			}
-
-			.ab-item__k {
-				margin-right: 0.45rem;
-				padding: 0 0.45rem;
-				border: 1.5px solid var(--line);
-				border-radius: 0.35rem;
-				font-family: 'JetBrains Mono', ui-monospace, monospace;
-				font-size: 0.68rem;
-				text-transform: uppercase;
-			}
-
-			.ab-item__text {
-				margin: 0.45rem 0 0;
-				font-size: 0.92rem;
-				line-height: 1.7;
-			}
-
-			.ab-item__links {
-				margin: 0.4rem 0 0;
-				font-size: 0.88rem;
-				font-weight: 600;
-			}
-
-			.ab-points {
-				margin: 0.5rem 0 0;
-				padding-left: 1.1rem;
-				font-size: 0.9rem;
-				line-height: 1.7;
-			}
-
-			.ab-points li + li {
-				margin-top: 0.2rem;
-			}
-
-			/* ── honors ──────────────────────────────── */
-			.ab-honors {
-				margin: 0;
-				padding: 0;
-				list-style: none;
-			}
-
-			.ab-honors li {
-				display: flex;
-				align-items: baseline;
-				gap: 0.6rem;
-				padding: 0.45rem 0;
-			}
-
-			.ab-honors__name {
-				min-width: 0;
-				font-size: 0.95rem;
-			}
-
-			.ab-honors__dots {
-				flex: 1 1 1.5rem;
-				min-width: 1.5rem;
-				border-bottom: 2px dotted color-mix(in srgb, var(--ink) 40%, transparent);
-				transform: translateY(-0.3em);
-			}
-
-			.ab-honors__year {
-				flex-shrink: 0;
-				font-family: 'JetBrains Mono', ui-monospace, monospace;
-				font-size: 0.85rem;
-				color: var(--ab-mute);
-			}
-
-			/* ── skills ──────────────────────────────── */
-			.ab-skills {
-				display: grid;
-				gap: 0.6rem;
-				margin: 0;
-			}
-
-			.ab-skills > div {
-				display: grid;
-				grid-template-columns: 9rem minmax(0, 1fr);
-				gap: 1rem;
-			}
-
-			.ab-skills dt {
-				font-weight: 700;
-			}
-
-			.ab-skills dd {
-				margin: 0;
-			}
-
-			/* ── small screens: everything stacks ───── */
-			@media (max-width: 640px) {
-				.ab-profile {
-					grid-template-columns: minmax(0, 1fr);
-					gap: 1.2rem;
-					padding: 1.2rem;
-				}
-
-				.ab-profile__photo {
-					width: 7rem;
-				}
-
-				.ab-pub {
-					grid-template-columns: minmax(0, 1fr);
-					gap: 0.9rem;
-				}
-
-				.ab-pub__page {
-					aspect-ratio: 16 / 9;
-				}
-
-
-				.ab-skills > div {
-					grid-template-columns: minmax(0, 1fr);
-					gap: 0.1rem;
-				}
-			}
-		</style>
 	</body>
 </html>
